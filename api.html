@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <script>
+            $.ajax({
+                type: 'POST',
+                url: 'https://tjceternity.com/demo/eapi/order/2/tjceternity.com/add',
+                data: JSON.stringify({
+                  "data": {
+                    "order": {
+                      "fname": "Sahil",
+                      "lname": "Pashte",
+                      "email": "digimktg@tjc.me",
+                      "contactno": 7878758475,
+                      "comment": "This is a test order!",
+                      "totalprice": "$1099"
+                    },
+                    "products": [
+                      {
+                        "productid": 2,
+                        "rsize": "US 5",
+                        "mcolor": "White Gold"
+                      },
+                      {
+                        "productid": 1,
+                        "rsize": "US 4.5",
+                        "mcolor": "White Gold"
+                      }
+                    ]
+                  }
+                })
+            });
+        </script>
+    </body>
+</html>

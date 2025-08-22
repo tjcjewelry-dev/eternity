@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
+
+body {
+       font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+      }
+	  
+A.menu:link {
+	COLOR: #3A72C6;
+	TEXT-DECORATION: none
+}
+A.menu:active {
+	COLOR: #3A72C6;
+	TEXT-DECORATION: none
+}
+A.menu:visited {
+	COLOR: #3A72C6;
+	TEXT-DECORATION: none
+}
+A.menu:hover {
+	COLOR: #B30303;
+	TEXT-DECORATION: none
+}
+TD.menu {
+	COLOR: #4483A0;
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 11px
+}
+DIV.menu {
+	COLOR: #4483A0;
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 11px
+}
+
+
+
+
+TD {
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 14px;
+	color : #404040;
+}
+
+.small-text {
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 12px;
+	color : #333333;
+}
+
+.ex-small-text {
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 11px;
+	color : #333333;
+}
+
+.large-text {
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 14px;
+	color : #333333;
+}
+.ex-large-text {
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 15px;
+	color : #333333;
+}
+
+
+
+
+.linkbtn {
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 12px;
+	font-weight:bold;
+	color : #20335f;
+	padding-left:15px;
+	padding-right:15px;
+	padding-top:6px;
+	padding-bottom:6px;
+	cursor: pointer;
+}
+.formbtn {
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 12px;
+	font-weight:bold;
+	color : #000000;
+	padding-left:7px;
+	padding-right:7px;
+	padding-top:7px;
+	padding-bottom:7px;
+	cursor: pointer;
+}
+.cartbtn {
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 16px;
+	font-weight:bold;
+	color : #FFFFFF;
+	background-color: #000000;
+	border-radius: 5px;
+	padding-left:15px;
+	padding-right:15px;
+	padding-top:10px;
+	padding-bottom:10px;
+	cursor: pointer;
+	border: none;
+}
+.cartbtn:hover {
+	background-color: #474747;
+	text-decoration: none;
+}
+.blackbtn {
+	font-family: 'Montserrat', sans-serif;
+	FONT-SIZE: 18px;
+	font-weight:bold;
+	color : #FFFFFF;
+	background-color: #000000;
+	border-radius: 3px;
+	padding-left:20px;
+	padding-right:20px;
+	padding-top:15px;
+	padding-bottom:15px;
+	cursor: pointer;
+}
+.blackbtn:hover {
+	background-color: #414141;
+	text-decoration: none;
+}
+
+
+.txtBoxStyleSearch{
+	border-top: 1px solid #cdcdcd;
+	border-bottom: 1px solid #cdcdcd;
+	border-left: 1px solid #cdcdcd;
+	border-right: 1px solid #cdcdcd;
+	background-color: #f5f5f4;
+	border-radius:3px;
+	height:25px;
+	padding-left:5px;
+	line-height:10px;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 11px;
+	color: #232323;
+}
+
+.txtBoxStyleDrop{
+	border-top: 1px solid #cdcdcd;
+	border-bottom: 1px solid #cdcdcd;
+	border-left: 1px solid #cdcdcd;
+	border-right: 1px solid #cdcdcd;
+	background-color: #f5f5f4;
+	border-radius:3px;
+	height:30px;
+	padding-left:5px;
+	line-height:10px;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 11px;
+	color: #232323;
+}
+
+.txtBoxStyle1{
+	border-top: 1px solid #e4e4e4;
+	border-bottom: 1px solid #e4e4e4;
+	border-left: 1px solid #e4e4e4;
+	border-right: 1px solid #e4e4e4;
+	background-color: #f4f4f4;
+	font-family: 'Montserrat', sans-serif;
+	padding-left:5px;
+	height:25px;
+	line-height:16px;
+	font-size: 12px;
+	color: #000000;
+}
+
+.txtBoxStyle1_error{
+	border: none;
+	background-color: transparent;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 10pt;
+	color: #C00000;
+	font-weight: bold;
+}
+
+
+
+
+.category{
+	background-image: url("../images/collections/text_bg.gif");
+	cursor: hand;
+
+}
+
+.category-hover{
+	background-color: #DBF3FE;
+	cursor: hand;
+
+}
+
+
+
+
+
+
+ul.dropmenu {
+	float: left;
+	margin: 0px; 
+	padding: 0px;
+	background:url("images/navigation.png") repeat-x scroll 0 0 transparent;
+	display:block;
+	height:35px;
+}
+
+.dropmenu li a, .dropmenu li{
+	float: left;
+}
+.dropmenu li a:hover, .dropmenu li.open > a{
+	color: #FFFFFF;
+	background: none;	
+}
+
+.dropmenu li{
+	list-style: none;
+	position: relative;	
+	top: 1px;
+	
+}
+
+.dropmenu li span{
+	display: block;
+	height: 10px;
+	width: 10px;
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	background:url("images/arrow_up.png") repeat-x scroll 0 0 transparent;
+}
+.dropmenu li a:hover span, .dropmenu li.open > a span{
+	background-image: url("images/arrow_hover.png");	
+}
+
+.dropmenu li a, .dropmenu li div{
+	padding: 10px 10px 10px 10px;
+	text-decoration: none;
+	color: #FFFFFF;
+	font-size:14px;
+	border-right:0px solid #727371;
+	//text-transform:uppercase;
+	
+}
+
+/* Submenu */
+.dropmenu li > ul, .dropmenu li > div {
+	display: none;
+	position: absolute;
+	left: 0;
+	top: 100%;
+	padding: 0px;
+	margin: 0px;
+	background:url("images/gradient.png") repeat-x scroll 0 0 #000000;
+	z-index: 1500;
+	font-family: Roboto;
+}
+
+.dropmenu.css-only li:hover > ul, .dropmenu.css-only li:hover > div{
+	display: block;
+}
+
+.dropmenu li ul li, .dropmenu li ul li a{
+	float: none;	
+	color: #FFFFFF;
+	text-transform: none;
+	text-decoration: none;
+}
+
+.dropmenu li ul li{
+	_display: inline;	
+}
+
+.dropmenu li > div{
+	width: 200px;
+	
+	
+}
+
+.dropmenu li ul li a span{
+	background:url("images/arrow_sub.gif") repeat-x scroll 0 0 transparent;	
+}
+
+/* Sub submenu */
+
+.dropmenu li ul li a{
+	width: 160px;
+	display: block;	
+	border:0px solid #CCCCCC;
+	border-top: none;
+	
+}
+
+.dropmenu li ul li a:hover{
+	color:#000000;
+	background: #AAAAAA;
+	
+}
+
+.dropmenu li ul li ul, .dropmenu li ul li > div{
+	top: 0px;
+	left: 101%;
+}
+
+.diaqlty.active {
+	background: #addfeb;
+}
