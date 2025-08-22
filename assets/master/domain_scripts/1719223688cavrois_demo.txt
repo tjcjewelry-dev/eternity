@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>White Label</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	<style>
+		:root {
+			--web-color: #0c6efd40;
+		}
+
+		.goog-logo-link {
+			display: none !important;
+		}
+
+		.all-shapes-tab,
+		.all-diamond-spreads .spreads-container,
+		.all-carat-weight-tabs {
+			display: grid;
+			grid-gap: 16px;
+			justify-content: center;
+			padding: initial;
+		}
+
+		.all-shapes-tab {
+			grid-template-columns: repeat(auto-fit, minmax(115px, max-content));
+		}
+
+		.all-diamond-spreads {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 1.5rem;
+		}
+
+		.all-diamond-spreads .spreads-container {
+			justify-content: flex-start;
+			grid-gap: 1rem;
+			grid-template-columns: repeat(auto-fit, minmax(125px, max-content));
+		}
+
+		.spreads-container .spread {
+			margin: 0;
+		}
+
+		.all-carat-weight-tabs {
+			grid-template-columns: repeat(auto-fit, minmax(65px, max-content));
+		}
+
+		.expanddata {
+			margin-top: 15px;
+			margin-bottom: 5px;
+			padding: 10px 15px;
+		}
+
+		.labs {
+			margin-top: 15px;
+			margin-bottom: 5px;
+		}
+
+		.expanddata img {
+			width: 50px;
+			mix-blend-mode: darken;
+		}
+
+		.accordion-button {
+			background-color: inherit !important;
+			font-weight: bold;
+			color: #000;
+			cursor: pointer;
+		}
+
+		.weddingbands {
+			position: sticky;
+			top: 0;
+			left: 0;
+			width: 100%;
+		}
+
+		.stones {
+			border: 1px solid #b3b3b3;
+			box-shadow: 0 0 6px #addfeb;
+			height: 45px;
+			width: 65px;
+			border-radius: 10px;
+			padding: 9px;
+			margin-left: 10px;
+			margin-right: 10px;
+			margin-top: 5px;
+		}
+
+		.karat {
+			border: 1px solid #b3b3b3;
+			box-shadow: 0 0 6px #addfeb;
+			height: 45px;
+			width: 65px;
+			border-radius: 10px;
+			padding: 9px;
+			margin-left: 10px;
+			margin-right: 10px;
+			margin-top: 5px;
+		}
+
+		.minedkaratss {
+			border: 1px solid #b3b3b3;
+			box-shadow: 0 0 6px #addfeb;
+			height: 45px;
+			width: 65px;
+			border-radius: 10px;
+			padding: 9px;
+			margin-left: 10px;
+			margin-right: 10px;
+			margin-top: 5px;
+		}
+
+		.accordion-button:not(.collapsed)::after {
+			background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230c63e4'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+			transform: rotate(-180deg);
+			background-color: var(--web-color);
+			border-radius: 25px;
+			background-size: 20px;
+			background-position: center;
+			width: 25px;
+			height: 25px;
+		}
+
+		.accordion-button:not(.collapsed) {
+			color: #000;
+		}
+
+		.mcolor {
+			background-color: #d5d7d8;
+			border-radius: 40px;
+			width: 40px;
+			height: 40px;
+			padding: 7px;
+		}
+
+		.mcolor.active {
+			border: 1px solid #b3b3b3;
+			box-shadow: 0 0 6px var(--web-color);
+		}
+
+		.summary {
+			border: 1px solid rgba(0, 0, 0, 0.125);
+			border-top-left-radius: 0.25rem;
+			border-top-right-radius: 0.25rem;
+			border-bottom-right-radius: 0.25rem;
+			border-bottom-left-radius: 0.25rem;
+		}
+
+		.finger a {
+			text-decoration: none;
+		}
+
+		.ringsize {
+			width: 200px;
+			height: 40px;
+			border-radius: 10px;
+			border: 1px solid #edeceb;
+			background-color: white;
+			padding: 10px;
+		}
+
+		.finger {
+			font-size: 16px;
+			letter-spacing: 0.5px;
+			border: 1px solid #edeceb;
+			padding: 7px;
+			border-radius: 10px;
+		}
+
+		.cartbtn {
+			background-color: black;
+			color: white;
+			border-radius: 40px;
+			border: 1px solid #b3b3b3;
+			box-shadow: 0 0 6px #addfeb;
+			background: transparent;
+			padding: 10px;
+			padding-left: 15px;
+			padding-right: 15px;
+			letter-spacing: 1px;
+			font-weight: bold;
+		}
+
+		.sticky {
+			position: fixed;
+			top: 0;
+			right: 0;
+			margin-top: 0px;
+		}
+
+		.mined {
+			width: 170px;
+			height: 40px;
+			border-radius: 10px;
+			border: none;
+			padding: 10px;
+		}
+
+		.mineds {
+			width: 170px;
+			height: 40px;
+			border-radius: 10px;
+			border: none;
+			padding: 10px;
+			margin-left: 60px;
+		}
+
+		.stcartbtn {
+			font-family: "Montserrat", sans-serif;
+			font-size: 16px;
+			border-radius: 5px;
+			cursor: pointer;
+			border: none;
+			background-color: var(--web-color);
+			color: #000;
+			padding: 10px;
+			padding-left: 15px;
+			padding-right: 15px;
+			top: 10px;
+			right: 10px;
+			letter-spacing: 1px;
+			font-weight: bold;
+			float: right;
+			z-index: 99999;
+		}
+
+		.stcartbtn.animate {
+			animation: cartBtn 0.5s ease 0.2s infinite;
+		}
+
+		@keyframes cartBtn {
+
+			0%,
+			100% {
+				scale: 1;
+			}
+
+			25%,
+			75% {
+				scale: 1.1
+			}
+
+			50% {
+				scale: 1.2;
+			}
+		}
+
+		.stcartbtn>span {
+			position: relative;
+			height: fit-content;
+			display: inline-block;
+		}
+
+		.stcartbtn>span .cart-count {
+			position: absolute;
+			top: 0;
+			right: 0;
+			color: #FFF;
+			top: -7px;
+			right: -8px;
+			background-color: #333;
+			text-align: center;
+			padding: 2px 6px;
+			border-radius: 50%;
+			font-size: 10px;
+			font-weight: bold;
+		}
+
+		.stcartbtn .cart-icon {
+			color: #FFF;
+			font-size: 22px;
+		}
+
+		.shape.active,
+		.spread.active {
+			border: 1px solid #b3b3b3;
+			box-shadow: 0 0 6px var(--web-color);
+			border-radius: 10px;
+			cursor: pointer;
+		}
+
+		.shape.active {
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.spread.disabled,
+		.shape.disabled,
+		.quality.disabled {
+			border-radius: 10px;
+		}
+
+		.shape.disabled {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.shape.disabled img {
+			mix-blend-mode: difference;
+		}
+
+		.quality {
+			padding: 10px;
+		}
+
+		.carat-weight.active,
+		.quality.active,
+		.metal.active {
+			border: 1px solid #b3b3b3;
+			box-shadow: 0 0 6px var(--web-color);
+			border-radius: 10px;
+			cursor: pointer;
+		}
+
+		.carat-weight.disabled {
+			border-radius: 10px;
+			color: #C4C4C4;
+			cursor: not-allowed;
+			background-color: rgb(247, 247, 247);
+		}
+
+		.accordion-button:focus {
+			z-index: 3;
+			border-color: #86b7fe;
+			outline: 0;
+			box-shadow: 0 0 0 0.25rem var(--web-color);
+		}
+
+		button:focus:not(:focus-visible) {
+			outline: 0;
+		}
+
+		label {
+			cursor: pointer;
+		}
+
+		@media (min-width: 320px) and (max-width: 480px) {
+			.weddingbands {
+				position: relative !important;
+			}
+		}
+
+		body {
+			position: relative;
+			min-height: 100vh;
+		}
+
+		.cart-window {
+			display: none;
+			width: 100%;
+			height: 100%;
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: #FFF;
+			z-index: 99999999999;
+			padding: 30px 0;
+		}
+
+		.cart-window .cart-container {
+			min-height: 100%;
+			height: fit-content;
+			text-align: center;
+			background-color: #FEFEFE;
+			border-radius: 4px;
+		}
+
+		.cart-window .cart-container h1 {
+			font-weight: 700;
+		}
+
+		.cart-window .cart-container .nothing-in-cart {
+			margin-top: 80px;
+			background-color: #addfeb;
+			padding: 20px 30px;
+			font-size: 18px;
+			font-weight: 600;
+			color: #FFF;
+		}
+
+		#close-btn {
+			border: 0;
+			outline: 0;
+			position: absolute;
+			right: 30px;
+			top: 30px;
+			padding: 5px 10px;
+			cursor: pointer;
+			background-color: var(--web-color);
+			color: #FFF;
+			border-radius: 4px;
+			box-shadow: 2px 4px 25px rgba(0, 0, 0, 0.1);
+		}
+
+		#close-btn:hover {
+			background-color: #ed6a52;
+		}
+
+		.loader-wrapper {
+			display: none;
+			position: fixed;
+			width: 100%;
+			height: 100%;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			top: 0;
+			z-index: 99999999;
+			background: #ccc;
+			opacity: 0.5;
+		}
+
+		.loader-wrapper .loader {
+			position: absolute;
+			width: 48px;
+			height: 48px;
+			left: 50%;
+			top: 50%;
+			border-radius: 50%;
+			display: inline-block;
+			border: 3px solid;
+			border-color: #FFF #FFF transparent transparent;
+			box-sizing: border-box;
+			transform: translate(-50%, -50%);
+			animation: rotation 1s linear infinite;
+		}
+
+		.loader::after,
+		.loader::before {
+			content: '';
+			box-sizing: border-box;
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 0;
+			bottom: 0;
+			margin: auto;
+			border: 3px solid;
+			border-color: transparent transparent #FF3D00 #FF3D00;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			box-sizing: border-box;
+			animation: rotationBack 0.5s linear infinite;
+			transform-origin: center center;
+		}
+
+		.loader::before {
+			width: 32px;
+			height: 32px;
+			border-color: #FFF #FFF transparent transparent;
+			animation: rotation 1.5s linear infinite;
+		}
+
+		@keyframes rotation {
+			0% {
+				transform: rotate(0deg);
+			}
+
+			100% {
+				transform: rotate(360deg);
+			}
+		}
+
+		@keyframes rotationBack {
+			0% {
+				transform: rotate(0deg);
+			}
+
+			100% {
+				transform: rotate(-360deg);
+			}
+		}
+
+		.type-main-tab {
+			padding: 0 20px;
+		}
+
+		.type-inner-tab {
+			padding: 0 !important;
+		}
+
+		.type-tabs {
+			width: 100%;
+			padding: 10px 0;
+			cursor: pointer;
+			background-color: #fbfbfb;
+			border: 1px solid #c6c6c6;
+			border-radius: 4px;
+		}
+
+		.type-inner-tab .tab-data {
+			display: none;
+		}
+
+		.type-inner-tab.active .type-tabs {
+			background-color: #fff;
+			border: 1px solid #1b1b1b;
+		}
+
+		.type-inner-tab.active .tab-data {
+			display: block;
+		}
+
+		div.sp-alert {
+			position: fixed;
+			top: -100%;
+			left: 50%;
+			padding: 20px 50px;
+			font-weight: 700;
+			display: none;
+			transform: translateX(-50%);
+			z-index: 9999999999999999999999999999999999;
+			animation: slideDown 0.6s ease forwards;
+		}
+
+		.action-btn {
+			text-decoration: none;
+			cursor: pointer;
+		}
+
+		.sp-alert.danger {
+			display: block;
+			color: #FFF;
+			background-color: #FF8989;
+		}
+
+		.sp-alert.success {
+			display: block;
+			color: #7EAA92;
+			background-color: #C3EDC0;
+		}
+
+		@keyframes slideDown {
+			from {
+				top: -100%;
+			}
+
+			to {
+				top: 0;
+			}
+		}
+
+		.cart-tab {
+			margin: 80px 0 30px;
+			padding: 0 30px;
+			overflow-x: auto;
+		}
+
+		.cart-tab table {
+			min-width: 700px;
+			width: 100%;
+		}
+
+		.cart-tab table th,
+		.cart-tab table td {
+			padding: 20px 10px;
+		}
+
+		.cart-tab table tr {
+			border-bottom: 3px solid #333;
+		}
+
+		.disabled {
+			background-color: rgb(247, 247, 247) !important;
+			color: #C4C4C4;
+			cursor: not-allowed;
+		}
+
+		#cart-btn {
+			position: relative;
+		}
+
+		#cart-btn .fa-shopping-cart {
+			position: absolute;
+			z-index: 2;
+			top: 50%;
+			left: -10%;
+			font-size: 2em;
+			transform: translate(-50%, -50%);
+		}
+
+		#cart-btn .fa-th-large {
+			position: absolute;
+			z-index: 3;
+			top: -20%;
+			left: 52%;
+			font-size: 1.2em;
+			transform: translate(-50%, -50%);
+		}
+
+		#cart-btn span {
+			opacity: 1;
+			transition: 0.3s ease;
+		}
+
+		#cart-btn.sp-animation span {
+			opacity: 0;
+		}
+
+		#cart-btn.sp-animation .fa-shopping-cart {
+			animation: cart 1.5s ease-in-out forwards;
+		}
+
+		#cart-btn.sp-animation .fa-th-large {
+			animation: box 1.5s ease-in-out forwards;
+		}
+
+		@keyframes cart {
+			0% {
+				left: -10%;
+			}
+
+			40%,
+			60% {
+				left: 50%;
+			}
+
+			100% {
+				left: 110%;
+			}
+		}
+
+		@keyframes box {
+
+			0%,
+			40% {
+				top: -20%;
+			}
+
+			60% {
+				top: 40%;
+				left: 52%;
+			}
+
+			100% {
+				top: 40%;
+				left: 112%;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div id="google_translate_element"></div>
+	<div class="loader-wrapper"><span class="loader"></span></div>
+	<div class="cart-window">
+		<button id="close-btn" onclick="$('.cart-window').hide();"><i class="fa fa-times"
+				aria-hidden="true"></i></button>
+		<div class="container-fluid cart-container">
+			<h1>Your Cart</h1>
+			<div class="cart-tab">
+				<table id="cart-table">
+					<thead>
+						<tr>
+							<th>Sr.</th>
+							<th>Product Id</th>
+							<th>Image</th>
+							<th>Diamond Shape</th>
+							<th>Diamond Spread</th>
+							<th>Style Number</th>
+							<th>Carat Weight</th>
+							<th>Size</th>
+							<th>Metal Color</th>
+							<th>Unit Cost</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+			</div>
+			<div class="sub-total-tab"></div>
+		</div>
+		<div class="modal fade" id="place-request-modal" data-bs-backdrop="static" data-bs-keyboard="false"
+			tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" style="z-index: 9999999999;">
+			<div class="modal-dialog">
+				<div class="modal-content" style="border-radius: 10px;">
+					<div class="modal-header">
+						<h5 class="modal-title" id="staticBackdropLabel">Place Request</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body">
+						<form action="#" onsubmit="handlePlacingOrder(event);">
+							<div class="mb-3">
+								<label for="fname" class="col-form-label">First Name:</label>
+								<input type="text" name="fname" class="form-control" id="fname" required />
+							</div>
+							<div class="mb-3">
+								<label for="lname" class="col-form-label">Last Name:</label>
+								<input type="text" name="lname" class="form-control" id="lname" required />
+							</div>
+							<div class="mb-3">
+								<label for="user-email" class="col-form-label">Email:</label>
+								<input type="email" name="email" class="form-control" id="user-email" required />
+							</div>
+							<div class="mb-3">
+								<label for="user-mobile" class="col-form-label">Contact No.:</label>
+								<input type="text" name="contactno" class="form-control" id="user-mobile" required />
+							</div>
+							<div class="mb-3">
+								<label for="message-text" class="col-form-label">Comment:</label>
+								<textarea class="form-control" name="comment" id="message-text"></textarea>
+							</div>
+							<div class="mb-3">
+								<input type="submit" id="submit-btn" class="btn btn-primary form-control"
+									style="background-color: #333;" value="Send Build Request" />
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-6 col-lg-6" style="position: relative">
+				<div class="weddingbands">
+					<table border="0" cellspacing="0" cellpadding="0" width="100%">
+						<tbody>
+							<tr height="20">
+								<td style="border-right: 0px solid #DDD;"></td>
+								<td class="wband">
+									<table border="0" cellspacing="0" cellpadding="10" width="95%">
+										<tbody>
+											<tr height="20">
+												<td class="wband" style="padding-bottom:0; text-align: center;">
+													<span style="font-size:24px">DIAMOND WEDDING BAND</span>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+							<tr height="320" style="border-bottom: 1px solid rgba(0, 0, 0, 0.125);">
+								<td width="100" align="center" valign="top" style="border-right: 0px solid #DDD;">
+									<table border="0" cellspacing="0" cellpadding="0">
+										<tbody class="all-gallery-tabs"></tbody>
+									</table>
+
+								</td>
+
+								<td id="itemImages" align="center" valign="top" style="display: none;"></td>
+								<td id="itemVideo" align="center"></td>
+							</tr>
+							<tr>
+								<td align="left" valign="top" colspan="2">
+									<div class="container py-2">
+										<div class="row">
+											<div class="col-sm-12 col-md-12 col-lg-12">
+												<div style="line-height: 1.8em">
+													<strong>Disclaimer!</strong>
+													<ul>
+														<li>Fancy shape bands feature diamonds of various shapes and
+															sizes that are naturally formed in the earth.</li>
+														<li>The carat weight of each diamond is an estimate and may not
+															be exact.</li>
+														<li>The number of diamonds in each band may differ by one or two
+															diamonds.</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<div class="col-sm-12 col-md-6 col-lg-6"> <br />
+				<div class="accordion" id="myAccordion">
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingOne">
+							<button type="button" class="accordion-button" data-bs-toggle="collapse"
+								data-bs-target="#collapseOne">DIAMOND SHAPE</button>
+						</h2>
+						<div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#myAccordion">
+							<div class="card-body">
+								<div class="all-shapes-tab"></div>
+							</div>
+						</div>
+					</div>
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingTwo">
+							<button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
+								data-bs-target="#collapseTwo">DIAMOND SPREAD</button>
+						</h2>
+						<div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#myAccordion">
+							<div class="card-body">
+								<div class="d-flex flex-column gap-4 all-diamond-spreads"></div>
+							</div>
+						</div>
+					</div>
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingThree">
+							<button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
+								data-bs-target="#collapseThree">CARAT WEIGHT PER STONE</button>
+						</h2>
+						<div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#myAccordion">
+							<div class="card-body">
+								<div class="all-carat-weight-tabs"></div>
+							</div>
+						</div>
+					</div>
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingThree">
+							<button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
+								data-bs-target="#collapseFour">DIAMOND TYPE & QUALITY</button>
+						</h2>
+						<div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#myAccordion">
+							<div class="card-body">
+								<div class="row type-main-tab">
+									<div id='mined-tab'
+										class="col-sm-12 col-md-6 col-lg-6 text-center expanddata type-inner-tab active"
+										data-tab_target="Mined">
+										<button class="type-tabs" data-label='#mined-tab'
+											onclick="handleTypeTabs(event);">Mined</button>
+										<br /> <br />
+										<div class='tab-data all-mined-quality-tabs'></div>
+
+									</div>
+
+									<div id='lab-tab'
+										class="col-sm-12 col-md-6 col-lg-6 text-center expanddata type-inner-tab"
+										data-tab_target="Lab Created">
+										<button class="type-tabs" data-label='#lab-tab'
+											onclick="handleTypeTabs(event)">Lab Created</button>
+										<br /><br />
+										<div class='tab-data all-lab-quality-tabs'></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingThree">
+							<button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
+								data-bs-target="#collapseSix">METAL KARAT</button>
+						</h2>
+						<div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#myAccordion">
+							<div class="card-body">
+								<div class="row justify-content-center all-metals-tab"></div>
+							</div>
+						</div>
+					</div>
+
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingThree">
+							<button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
+								data-bs-target="#collapseFive">METAL COLOR</button>
+						</h2>
+						<div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#myAccordion">
+							<div class="row pt-2 pb-3 justify-content-center all-colors-tab"></div>
+						</div>
+					</div>
+
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingThree">
+							<button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
+								data-bs-target="#collapseSeven">RING SIZE</button>
+						</h2>
+						<div id="collapseSeven" class="accordion-collapse collapse" data-bs-parent="#myAccordion">
+							<div class="card-body">
+								<div class="row" style="align-items: center;">
+									<div class="col-sm-12 col-md-6 col-lg-6 text-center expanddata">
+										<span>
+											<select name="size" class="txtboxstyleDrop ringsize all-ring-sizes-tab"
+												onchange="handleSizeChange();"></select>
+										</span>
+									</div>
+									<div class="col-sm-12 col-md-5 col-lg-5 text-center expanddata finger">
+										<a href="https://tjceternity.com/assets/img/ring-size-chart.pdf" target="_blank"
+											style="color:black;" download>
+											<span style="color: var(--web-color);"><i class="fa fa-file"
+													aria-hidden="true"></i>&nbsp;Finger Size Guide </span>
+										</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<br />
+				<div class="summary"><br />
+					<strong style="font-size: 19px;padding: 1rem 1.25rem;">BUILD SUMMARY</strong>
+					<ul>
+						<li>Build Number : <b class="style-number-info"></b></li>
+						<li>SKU Number : <b class="sku-number-info"></b></li>
+						<li>Diamond Shape : <b class="diamond-shape-info"></b></li>
+						<li>Diamond Spread : <b class="diamond-spread-info"></b></li>
+						<li>Diamond Quality : <b class="diamond-quality-info"></b></li>
+						<li>Metal : <b class="metal-info"></b></li>
+						<li>Metal Color : <b class="metal-color-info"></b></li>
+						<li>Ring Size : <b class="ring-size-info"></b></li>
+						<li>Total Stone Count* : <b class="stone-count-info"></b></li>
+						<li>Total Carat Weight* : <b class="total-carat-weight-info"></b></li>
+					</ul>
+					<strong class="price-field" style="font-size: 25px;padding: 1rem 1.25rem;"></strong><br />
+					<b class="delivery-field" style="padding: 1rem 1.25rem;"></b><br /><br />
+
+				</div><br />
+
+				<button type="button" name="save" class="cartbtn" id="cart-btn"
+					style="background-color: #333;color: white;padding: 1rem 1.25rem; width: 200px">
+					<span class="text">REQUEST BUILD</span>
+					<i class="fa fa-shopping-cart"></i>
+					<i class="fa fa-th-large"></i>
+				</button>
+				<br />
+				<br />
+			</div>
+		</div>
+	</div>
+	<a href="#" class="sticky stcartbtn" onclick="handleCartBtn(event);"><span><i class="fa fa-shopping-cart cart-icon"
+				aria-hidden="true"></i><span class="cart-count">0</span></span></a>
+	<div class="sp-alert"></div>
+
+	<script src="https://cdn.jsdelivr.net/gh/igorlino/elevatezoom-plus@1.2.3/src/jquery.ez-plus.js"></script>
+	<script type="text/javascript"
+		src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+	<script type="text/javascript">
+		const hostUrl = 'http://localhost/whitelabel/';
+		const cartCountField = $(".cart-count");
+		const ajaxSettings = {
+			processData: false,
+			contentType: false,
+			cache: false,
+			async: false
+		};
+
+		/* -- Set cart count -- */
+		function handleMultipleOnchangeEvents(event, className) {
+			$('.' + className + '.active').removeClass('active');
+			event.target.parentElement.classList.add('active');
+		}
+
+		async function handleShapeChange(e) {
+			handleMultipleOnchangeEvents(e, 'shape');
+			await fetchMainProduct();
+		}
+
+		async function handleSpreadChange(e) {
+			handleMultipleOnchangeEvents(e, 'spread');
+			await fetchMainProduct();
+		}
+
+		async function handleStonesChange(e) {
+			handleMultipleOnchangeEvents(e, 'carat-weight');
+			await fetchMainProduct();
+		}
+
+		async function handleTypeTabs(e) {
+			handleMultipleOnchangeEvents(e, 'type-inner-tab');
+			await fetchMainProduct();
+		}
+
+		async function handleQualityChange(e) {
+			handleMultipleOnchangeEvents(e, 'quality');
+			await fetchMainProduct();
+		}
+
+		async function handleColorChange(e) {
+			handleMultipleOnchangeEvents(e, 'mcolor');
+			await fetchMainProduct();
+		}
+
+		async function handleMetalChange(e) {
+			handleMultipleOnchangeEvents(e, 'metal');
+			handleSpColorsChange();
+			await fetchMainProduct();
+		}
+
+		async function handleSizeChange() {
+			await fetchMainProduct();
+		}
+
+		function handleSpColorsChange() {
+			const selectedMetalKarat = $("[name='metal']:checked").val().trim();
+			if (selectedMetalKarat === '' && selectedMetalKarat.length === 0) return;
+
+			const colorElement = $("[name='color']");
+
+			if (selectedMetalKarat.toLowerCase() === 'platinum') {
+				colorElement.parents('label').removeClass('active');
+				colorElement.parents('label').addClass('disabled');
+				colorElement.removeProp('checked');
+				colorElement.prop('disabled', true);
+
+				const whiteGoldElement = $("[name='color'][value='White Gold']");
+				whiteGoldElement.parents('label').removeClass('disabled');
+				whiteGoldElement.parents('label').addClass('active');
+				whiteGoldElement.prop('checked', true);
+				whiteGoldElement.val('White Platinum');
+				whiteGoldElement.removeProp('disabled');
+
+				return;
+			}
+
+			const whitePlatinumElement = $("[name='color'][value='White Platinum']");
+			if (whitePlatinumElement) whitePlatinumElement.val('White Gold');
+			colorElement.removeAttr('disabled');
+			colorElement.removeProp('disabled');
+			colorElement.parents('label').removeClass('disabled');
+
+		}
+
+		function showVideo(e) {
+			$("#itemImages").hide();
+			const videoSrc = $('#video-td').attr('data-video');
+			$("#itemVideo video source").attr('src', videoSrc);
+			$("#itemVideo").show();
+		}
+
+		function showImages(e) {
+			e.preventDefault();
+			$("#itemVideo").hide();
+			const imageSrc = e.target.getAttribute('data-image_src');
+			handleShowImage(imageSrc);
+		}
+
+		function handleShowImage(imageSrc) {
+			const zoomImage = $("#zoomImage");
+			zoomImage.removeAttr('src');
+			zoomImage.removeAttr('data-zoom-image');
+			$('.ZoomContainer').remove();
+			zoomImage.attr('src', imageSrc);
+			zoomImage.attr('data-zoom-image', imageSrc);
+			$("#itemImages").show();
+			if (screen.width >= 1024) {
+				let zoomContainerSettings = {
+					tint: true,
+					tintColour: '#FFF',
+					tintOpacity: 0.5,
+					cursor: 'crosshair',
+					easing: true
+				}
+
+				zoomImage.ezPlus(zoomContainerSettings);
+			}
+		}
+
+		function modifyCartCount() {
+			let cartItems = localStorage.getItem('whiteLabelCart');
+			if (cartItems && cartItems.trim().length > 0) {
+				cartItems = JSON.parse(cartItems);
+				cartCountField.html(cartItems.length);
+			}
+		}
+
+		modifyCartCount();
+
+		let animationTimeout;
+
+		function showCartAnimation(orderBtn) {
+			const stCartBtn = $('.stcartbtn');
+			clearTimeout(animationTimeout);
+			orderBtn.removeClass('sp-animation');
+			stCartBtn.removeClass('animate');
+
+			stCartBtn.addClass('animate');
+			orderBtn.addClass('sp-animation');
+
+			animationTimeout = setTimeout(() => {
+				orderBtn.removeClass('sp-animation');
+				stCartBtn.removeClass('animate');
+			}, 1500)
+		}
+
+		function handleAddToCart() {
+			let productDetails = $(this).attr('data-product-details');
+			if (!productDetails) return;
+			showCartAnimation($(this));
+			productDetails = JSON.parse(productDetails);
+			let arr = [];
+			if (localStorage.getItem('whiteLabelCart')) arr = [...JSON.parse(localStorage.getItem('whiteLabelCart'))];
+			if (arr.length > 0) {
+				const isProductPresent = arr.find((product) => product.id == productDetails.id && product.metalColor === productDetails.metalColor);
+				if (isProductPresent) {
+					return;
+				}
+			}
+			arr.push(productDetails);
+			localStorage.setItem('whiteLabelCart', JSON.stringify(arr));
+			modifyCartCount();
+		}
+		$("#cart-btn").on('click', handleAddToCart);
+
+		function showAlert(className, msg) {
+			$("div.sp-alert").text(msg);
+			$("div.sp-alert").addClass(className);
+
+			setTimeout(() => {
+				$(".sp-alert." + className).removeClass(className);
+			}, 2500);
+		}
+
+		function handleCartBtn(e) {
+			e.preventDefault();
+			let cartHtml = '';
+			let userCart = localStorage.getItem('whiteLabelCart') ?? false;
+			if (userCart && JSON.parse(userCart).length > 0) {
+				userCart = JSON.parse(userCart);
+				let index = 1,
+					total = 0,
+					symbol = '€';
+				userCart.forEach((product) => {
+					if (index === 1) {
+						if (product.unitCost.includes('$')) symbol = '$';
+					}
+					let cost = product.unitCost.replace('$', '');
+					cost = cost.replace('€', '');
+					cost = cost.trim();
+					total += parseInt(cost);
+					const productImg = (product?.img && product.img.length > 0) ? `<img style="width: 100px; object-fit: cover;" src="${hostUrl}assets/demo/images/products/images/${product.img}" />` : '';
+					cartHtml += `
+						<tr>
+							<td>${index}</td>
+							<td>${product.id}</td>
+							<td>${productImg}</td>
+							<td>${product.diamondShape}</td>
+							<td>${product.diamondSpread}</td>
+							<td>${product.styleNumber}</td>
+							<td>${product.caratWeight}</td>
+							<td>${product.size}</td>
+							<td>${product.metalColor}</td>
+							<td>${product.unitCost}</td>
+							<td><button type="button" class="btn btn-lg text-danger" data-id="${product.id}" data-color="${product.metalColor}" onclick="handleProductRemove(event);"><i class="fa fa-trash" aria-hidden="true" data-id="${product.id}" data-color="${product.metalColor}"></i></button></td>
+						</tr>
+					`;
+					index++;
+				});
+
+				const subTotalHtml = `
+				<div class="order-container mt-2 px-3" style="display: flex; flex-direction: column; align-items: flex-end; gap: 25px;">
+						<div class="sub-total card py-3 px-3">
+							<h3>Sub total: <span id="total-cost-holder">${symbol + total}</span></h3>
+						</div>
+							<button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#place-request-modal">Next</button>
+					</div>
+				`;
+				$(".sub-total-tab").html(subTotalHtml);
+			} else {
+				$(".order-container").remove();
+				cartHtml = `<tr><td colspan="11" style="padding: 10px 15px;">Nothing in your cart!</td></tr>`;
+			}
+			$('#cart-table tbody').html(cartHtml);
+			$(".cart-window").show();
+		}
+
+		function handleProductRemove(e) {
+			if (confirm('Are you sure? Remove this product from cart??')) {
+				const productsCart = JSON.parse(localStorage.getItem('whiteLabelCart'));
+				const id = e.target.dataset.id;
+				const color = e.target.dataset.color.toLowerCase();
+				const newProductsCart = [];
+				productsCart.forEach((product) => {
+					if (product.id === id && product.metalColor.toLowerCase() === color) return;
+					newProductsCart.push(product);
+				});
+				(newProductsCart.length > 0) ? localStorage.setItem('whiteLabelCart', JSON.stringify(newProductsCart)) : localStorage.removeItem('whiteLabelCart');
+				modifyCartCount();
+				// showAlert('success', 'Successfully deleted the product from your cart..');
+				handleCartBtn(e);
+			}
+		}
+
+		function handlePlacingOrder(e) {
+			e.preventDefault();
+			const submitBtn = $("#submit-btn");
+
+			submitBtn.prop('disabled', true);
+
+			let productsCart = localStorage.getItem('whiteLabelCart') ?? false;
+			if (!productsCart || JSON.parse(productsCart).length <= 0) {
+				showAlert('No products in cart!');
+				return;
+			}
+
+			const formData = new FormData(e.target);
+			formData.append('userCart', productsCart);
+			formData.append('total', $("#total-cost-holder").html().trim());
+			$.ajax({
+				method: 'post',
+				url: hostUrl + 'api/place_order/' + storedData.vendorId + '/' + storedData.vendorDomain,
+				data: formData,
+				...ajaxSettings,
+				success: (res) => {
+					submitBtn.prop('disabled', false);
+					if (res === 'success') {
+						e.target.reset();
+						localStorage.removeItem('whiteLabelCart');
+						$("#place-request-modal").modal('hide');
+						handleCartBtn(e);
+						showAlert('success', 'Successfully placed your order..');
+						return;
+					}
+
+					showAlert('danger', res);
+				}
+			});
+		}
+	</script>
+	<script type="text/javascript">
+		let storedData = {};
+		const styleNumberField = $('.style-number-info'),
+			skuNumberField = $('.sku-number-info'),
+			diamondShapeField = $('.diamond-shape-info'),
+			diamondSpreadField = $('.diamond-spread-info'),
+			diamondQualityField = $('.diamond-quality-info'),
+			metalField = $('.metal-info'),
+			metalColorField = $('.metal-color-info'),
+			ringSizeField = $('.ring-size-info'),
+			totalStoneCountField = $('.stone-count-info'),
+			totalCaratWeightField = $('.total-carat-weight-info'),
+			priceField = $('.price-field'),
+			deliveryField = $('.delivery-field'),
+			cartBtn = $('#cart-btn');
+
+		const domainName = "tjceternity.com/cavrois";
+
+		let googleSettings = {
+			pageLanguage: 'en',
+			includedLanguages: 'fr,it,es,de,nl,pl,ru'
+		}
+
+		async function googleTranslateElementInit() {
+			const result = await fetchProvidedLanguages();
+			if (result?.providedLanguages && result.providedLanguages.languages != '') {
+				googleSettings['includedLanguages'] = result.providedLanguages.languages;
+			}
+			new google.translate.TranslateElement(googleSettings, 'google_translate_element');
+		}
+
+		function showLoader() {
+			$(".loader-wrapper").show();
+		}
+
+		function hideLoader() {
+			$(".loader-wrapper").hide();
+		}
+
+		function firstValidationOfDomain() {
+			return new Promise((resolve) => {
+				const domainKey = "ww+zY87D+JcHYRXrMhr5VY3WyBA/kTmVTrkpVhN1I6c=";
+				const formData = new FormData();
+				formData.append('domainName', domainName);
+				formData.append('domainKey', domainKey);
+				$.ajax({
+					type: 'POST',
+					url: hostUrl + 'api/validate_domain',
+					data: formData,
+					...ajaxSettings,
+					success: (res) => {
+						resolve(res);
+					}
+				});
+			});
+		}
+
+		(async () => {
+			let result = await firstValidationOfDomain();
+			if (result.includes('{')) {
+				result = JSON.parse(result);
+				if (result?.status && result.status === 'success') {
+					storedData = result.storageData;
+					showLoader();
+					await fetchDiamondShapes();
+					await fetchWebsiteColor(storedData.vendorId, storedData.vendorDomain);
+					await fetchAllDiamondSpreads();
+					await fetchAllCaratWeights();
+					const shape = $("[name='shape']:checked").val();
+					Promise.all([fetchDiamondSpreads(shape), fetchCaratWeight(shape), fetchDiamondQualities(shape), fetchMetalColors(), fetchMetals(), fetchRingSizes(shape)]).then(async (response) => {
+						await fetchMainProduct();
+					});
+				}
+			} else {
+				$('body').html(`<h1>${result}</h1>`);
+			}
+		})();
+
+		function fetchProvidedLanguages() {
+			return new Promise((resolve) => {
+				$.ajax({
+					type: 'GET',
+					data: '',
+					async: false,
+					cache: true,
+					url: hostUrl + 'api/fetch_provided_languages/' + domainName,
+					success: (res) => {
+						try {
+							res = JSON.parse(res);
+							resolve(res);
+						}
+						catch (e) { }
+					}
+				});
+			});
+		}
+
+		function fetchWebsiteColor(vendorId, vendorDomain) {
+			if (storedData == {}) return;
+			return new Promise((resolve) => {
+				$.ajax({
+					method: 'GET',
+					data: '',
+					async: false,
+					url: hostUrl + 'api/fetch_website_color/' + vendorId + '/' + vendorDomain,
+					success: (res) => {
+						res = res.trim();
+						if (res && res !== '') {
+							$(":root").css({
+								"--web-color": res
+							});
+						}
+						resolve(res);
+					}
+				});
+			});
+		}
+
+		function fetchDiamondShapes() {
+			if (storedData == {}) return;
+			return new Promise((resolve) => {
+				$.ajax({
+					method: 'GET',
+					data: "",
+					async: false,
+					cache: false,
+					url: hostUrl + 'api/fetch_shapes/' + storedData.vendorId + '/' + storedData.vendorDomain,
+					success: (res) => {
+						let shapesHtml = '';
+						res = JSON.parse(res);
+						if (res?.allShapes) {
+							res.allShapes.map((shape, index) => {
+								shapesHtml += `
+									<label class="text-center expanddata shape ${(shape.shapetype == res.defaultShape.diamondshape) ? 'active' : ''}" for="shape${index + 1}">
+										<img border="0" src="${hostUrl}assets/demo/images/shapes/${shape.image}" class="img-responsive"><br><span>${shape.shapetype}</span>
+										<input type="radio" name="shape" id="shape${index + 1}" class="shape-input" ${(shape.shapetype == res.defaultShape.diamondshape) ? 'checked' : ''} hidden data-id="${shape.id}" value="${shape.shapetype}" onchange="handleShapeChange(event);filterAvailableProperties();">
+									</label>
+								`;
+							});
+							$('.all-shapes-tab').html(shapesHtml);
+						}
+
+						const shapeLabels = $('label.shape');
+						shapeLabels.addClass('disabled');
+						shapeLabels.children('input').prop('disabled', true);
+
+						if (res?.availableShapes) {
+							res.availableShapes.map((data) => {
+								const availableShapeInput = $(`[name='shape'][value='${data.diamondshape}']`);
+								availableShapeInput.removeAttr('disabled');
+								availableShapeInput.removeProp('disabled');
+								availableShapeInput.parents('label.shape').removeClass('disabled');
+							});
+						}
+
+						resolve(res);
+					}
+				});
+			});
+		}
+
+		function fetchAllDiamondSpreads() {
+			if (storedData == {}) return;
+			return new Promise((resolve) => {
+				$.ajax({
+					method: 'GET',
+					data: '',
+					async: false,
+					url: hostUrl + 'api/fetch_all_diamond_spreads/' + storedData.vendorId + '/' + storedData.vendorDomain,
+					success: (res) => {
+						res = JSON?.parse(res);
+						let { allSpreads } = res;
+						const groupsSet = new Set();
+						allSpreads.forEach((spread) => groupsSet.add(spread?.group?.trim()?.toLowerCase()));
+						if (!groupsSet || groupsSet.size <= 0) {
+							resolve('no groups available');
+							return;
+						}
+
+						let otherGroupsSpreadsHtml = '', mainGroupSpreadsHtml = '', spreadCounter = 1;
+						for (const group of groupsSet) {
+							let spreadElements = '';
+							allSpreads = allSpreads?.filter((spread) => {
+								if (group !== spread?.group?.trim()?.toLowerCase()) return spread;
+
+								spreadElements += `
+								<label class="text-center expanddata spread" for="spread${spreadCounter}">
+									<img border="0" src="${hostUrl}assets/demo/images/spreads/${spread.image}" class="img-responsive"><br><span>${spread.diamondspreadname}</span>
+									<input type="radio" name="spread" id="spread${spreadCounter}" class="spread-input" hidden data-id="${spread.id}" value="${spread.diamondspreadname}" onchange="handleSpreadChange(event);" />
+									</label>
+									`;
+								spreadCounter++;
+							});
+
+							const isGroupMain = group === 'main'
+							const wrapperElement = `
+									<div class="w-100 spreads-group-wrapper">
+										${(!isGroupMain) ? `<h4 class="fs-6 fw-bold text-capitalize mb-3">${group} settings</h4>` : ''}
+										<div class="spreads-container">
+											${spreadElements}
+										</div>
+									</div>
+								`
+							isGroupMain ? mainGroupSpreadsHtml = wrapperElement : otherGroupsSpreadsHtml += wrapperElement;
+						}
+
+						$('.all-diamond-spreads').html(`${mainGroupSpreadsHtml}${otherGroupsSpreadsHtml}`);
+						resolve(res);
+					}
+				});
+			})
+		}
+
+		function fetchDiamondSpreads(shape) {
+			if (storedData == {}) return;
+			return new Promise((resolve) => {
+				const formData = new FormData();
+				formData.append('diamondShape', shape);
+				$.ajax({
+					method: 'post',
+					url: hostUrl + 'api/fetch_diamond_spreads/' + storedData.vendorId + '/' + storedData.vendorDomain,
+					...ajaxSettings,
+					data: formData,
+					success: (res) => {
+						res = JSON.parse(res);
+
+						// First make every spread disabled
+						const label = $("label.spread");
+						const labelRadio = $("label.spread input[type='radio']");
+						label.removeClass('active');
+						label.addClass('disabled');
+						labelRadio.prop('checked', false);
+						labelRadio.prop('disabled', true);
+
+						if (res?.allSpreads && res.allSpreads.length > 0) {
+							res.allSpreads.map((spread, index) => {
+								const input = $(`[name='spread'][value='${spread.diamondspreadname}']`);
+								if (input) {
+									input.prop('disabled', false);
+									const parent = input.parent('label.spread');
+									parent.removeClass('disabled');
+									if (index === 0) {
+										input.prop('checked', true);
+										parent.addClass('active');
+									}
+								}
+							});
+						}
+
+						resolve(res);
+					}
+				});
+			});
+		}
+
+		function fetchAllCaratWeights() {
+			if (storedData == {}) return;
+			return new Promise((resolve) => {
+				$.ajax({
+					method: 'get',
+					data: '',
+					async: false,
+					url: hostUrl + 'api/fetch_all_carat_weights/' + storedData.vendorId + '/' + storedData.vendorDomain,
+					success: (res) => {
+						res = JSON.parse(res);
+						let weightsHtml = '';
+						if (res?.allWeights && res.allWeights.length > 0) {
+							res.allWeights.map((fraction, index) => {
+								weightsHtml += `
+									<label class="text-center expanddata carat-weight" for="carat${index + 1}">
+										<span>${fraction.weight}</span>
+										<input type="radio" name="caratWeight" id="carat${index + 1}" class="weight-input" hidden value="${fraction.weight}" onchange="handleStonesChange(event);" />
+									</label>
+								`;
+							});
+						}
+						$('.all-carat-weight-tabs').html(weightsHtml);
+						resolve(res);
+					}
+				});
+			});
+		}
+
+		function fetchCaratWeight(shape) {
+			if (storedData == {}) return;
+			return new Promise((resolve) => {
+				const formData = new FormData();
+				formData.append('diamondShape', shape);
+				$.ajax({
+					method: 'post',
+					url: hostUrl + 'api/fetch_carat_weight/' + storedData.vendorId + '/' + storedData.vendorDomain,
+					...ajaxSettings,
+					data: formData,
+					success: (res) => {
+						res = JSON.parse(res);
+
+						const label = $("label.carat-weight");
+						const labelRadio = $("label.carat-weight input[type='radio']");
+						label.removeClass('active');
+						label.addClass('disabled');
+						labelRadio.prop('checked', false);
+						labelRadio.prop('disabled', true);
+
+						if (res?.allWeights && res.allWeights.length > 0) {
+							res.allWeights.map((weight, index) => {
+								const input = $(`[name='caratWeight'][value='${weight.Perstonewtinfraction}']`);
+								if (input) {
+									input.prop('disabled', false);
+									const parent = input.parent('label.carat-weight');
+									parent.removeClass('disabled');
+									if (index === 0) {
+										input.prop('checked', true);
+										parent.addClass('active');
+									}
+								}
+							});
+						}
+						resolve(res);
+					}
+				});
+			});
+		}
+
+		function fetchDiamondQualities(shape) {
+			if (storedData == {}) return;
+			return new Promise((resolve) => {
+				const formData = new FormData();
+				formData.append('diamondShape', shape);
+				$.ajax({
+					method: 'post',
+					url: hostUrl + 'api/fetch_diamond_qualities/' + storedData.vendorId + '/' + storedData.vendorDomain,
+					...ajaxSettings,
+					data: formData,
+					success: (res) => {
+						let minedQualitiesHtml = '', labQualitiesHtml = '';
+						res = JSON.parse(res);
+						if (res?.allQualities && res.allQualities.length > 0) {
+							res.allQualities.map((quality, index) => {
+								const isMinedQualityActive = (res.defaultQuality.diamondtype.toLowerCase() === 'mined' && quality.diamondqt === res.defaultQuality.diamondquality);
+								minedQualitiesHtml += `
+									<label class="quality ${isMinedQualityActive ? 'active' : ''}" for="mined${index + 1}"> ${quality.diamondqt}
+										<input type="radio" name="diamond_quality" id="mined${index + 1}" class="quality-input" ${isMinedQualityActive ? 'checked' : ''} hidden data-id="${quality.id}" value="${quality.diamondqt}" onchange="handleQualityChange(event);" />
+									</label>
+									${index === 0 ? '&nbsp;&nbsp;' : ''}
+								`;
+
+								const isLabQualityActive = (res.defaultQuality.diamondtype.toLowerCase() === 'lab created' && quality.diamondqt === res.defaultQuality.diamondquality);
+								labQualitiesHtml += `
+									<label class="quality ${isLabQualityActive ? 'active' : ''}" for="lab${index + 1}"> ${quality.diamondqt}
+										<input type="radio" name="diamond_quality" id="lab${index + 1}" class="quality-input" ${isLabQualityActive ? 'checked' : ''} hidden data-id="${quality.id}" value="${quality.diamondqt}" onchange="handleQualityChange(event);" />
+									</label>
+									${index === 0 ? '&nbsp;&nbsp;' : ''}
+								`;
+							});
+							if (res?.defaultQuality && res.defaultQuality != '{}') {
+								$(".type-inner-tab.active").removeClass('active');
+								const defaultQualityType = res.defaultQuality.diamondtype;
+								if (defaultQualityType.toLowerCase() == 'mined') {
+									$('#mined-tab.type-inner-tab').addClass('active');
+								} else if (defaultQualityType.toLowerCase() == 'lab created') {
+									$('#lab-tab.type-inner-tab').addClass('active');
+								}
+							}
+							$('.all-mined-quality-tabs').html(minedQualitiesHtml);
+							$('.all-lab-quality-tabs').html(labQualitiesHtml);
+
+							const qualityLabel = $("label.quality");
+							qualityLabel.addClass('disabled');
+							qualityLabel.children('input').prop('disabled', true);
+
+							if (res?.availableQualities) {
+								res.availableQualities.forEach((data) => {
+									const qualityInput = $(`[name='diamond_quality'][value='${data.diamondquality}']`);
+									qualityInput.removeAttr('disabled');
+									qualityInput.removeProp('disabled');
+									qualityInput.parents('label.quality').removeClass('disabled');
+								});
+							}
+
+							resolve(res);
+						}
+					}
+				});
+			});
+		}
+
+		function fetchMetalColors() {
+			if (storedData == {}) return;
+			return new Promise((resolve) => {
+				const allColors = [
+					{ name: 'White Gold', circle: '#d5d7d8' },
+					{ name: 'Yellow Gold', circle: '#f1ca8b' },
+					{ name: 'Rose Gold', circle: '#e8b0b0' }
+				];
+				let colorsHtml = '';
+				allColors.map((color, index) => {
+					colorsHtml += `
+						<div class="col-sm-12 col-md-3 col-lg-3 text-center expanddata">
+							<center>
+								<label for="color${index + 1}" class="mcolor ${index === 0 ? 'active' : ''}" style="background-color: ${color.circle};">${color.name.slice(0, 1).toUpperCase()}
+									<input type="radio" name="color" id="color${index + 1}" hidden ${index === 0 ? 'checked' : ''} value="${color.name}" onchange="handleColorChange(event);" />
+								</label>
+							</center>
+						</div>
+					`;
+				});
+				$(".all-colors-tab").html(colorsHtml);
+				resolve(allColors);
+			});
+		}
+
+		function fetchMetals() {
+			if (storedData == {}) return;
+			return new Promise((resolve) => {
+				$.ajax({
+					method: 'get',
+					url: hostUrl + 'api/fetch_metals/' + storedData.vendorId + '/' + storedData.vendorDomain,
+					success: (res) => {
+						res = JSON.parse(res);
+						let metalsHtml = '';
+						if (res?.allMetals && res.allMetals.length > 0) {
+							res.allMetals.map((metal, index) => {
+								metalsHtml += `
+									<label class="col-sm-12 col-md-3 col-lg-3 text-center expanddata metal ${index === 0 ? 'active' : ''}" for="karat${index + 1}">${metal.karat}
+										<input type="radio" name="metal" id="karat${index + 1}" ${index === 0 ? 'checked' : ''} hidden data-id="${metal.id}" value="${metal.karat}" onchange="handleMetalChange(event);">
+									</label>
+								`;
+							});
+							$('.all-metals-tab').html(metalsHtml);
+							resolve(res);
+						}
+					}
+				})
+			});
+		}
+
+		function fetchRingSizes(shape) {
+			if (storedData == {}) return;
+			return new Promise((resolve) => {
+				const formData = new FormData();
+				formData.append('diamondShape', shape);
+				$.ajax({
+					method: 'post',
+					url: hostUrl + 'api/fetch_ring_sizes/' + storedData.vendorId + '/' + storedData.vendorDomain,
+					...ajaxSettings,
+					data: formData,
+					success: (res) => {
+						res = JSON.parse(res);
+						let sizesHtml = '';
+						if (res?.allSizes && res.allSizes.length > 0) {
+							res.allSizes.map((ring) => {
+								sizesHtml += `
+									<option value="${ring.size}">${ring.size}</option>
+								`;
+							});
+						} else {
+							sizesHtml = '<option value="none">No sizes present</option>';
+						}
+						$('.all-ring-sizes-tab').html(sizesHtml);
+						resolve(res);
+					}
+				});
+			});
+		}
+
+		async function filterAvailableProperties() {
+			const shape = $("[name='shape']:checked").val();
+			showLoader();
+			await fetchDiamondSpreads(shape);
+			await fetchCaratWeight(shape);
+			await fetchRingSizes(shape);
+			await fetchMainProduct();
+		}
+
+		function fetchMainProduct() {
+			showLoader();
+			return new Promise((resolve) => {
+				const diamondSpread = ($("[name='spread']:checked").val()) ? $("[name='spread']:checked").val().trim() : 'none';
+				const caratWeight = ($("[name='caratWeight']:checked").val()) ? $("[name='caratWeight']:checked").val().trim() : 'none';
+				const ringSize = ($("[name='size']").val()) ? $("[name='size']").val().trim() : 'none';
+				const metalColorVal = $("[name='color']:checked").val().trim() || 'none';
+				const formData = new FormData();
+				formData.append('diamondShape', $("[name='shape']:checked").val().trim());
+				formData.append('diamondSpread', diamondSpread);
+				formData.append('caratWeight', caratWeight);
+				formData.append('diamondType', $(".type-inner-tab.active").attr('data-tab_target').trim());
+				formData.append('diamondQuality', $("[name='diamond_quality']:checked").val().trim() ?? 'none');
+				formData.append('metalColor', metalColorVal);
+				formData.append('metal', $("[name='metal']:checked").val().trim() ?? 'none');
+				formData.append('ringSize', ringSize);
+
+				$.ajax({
+					method: 'post',
+					url: hostUrl + 'api/fetch_main_product/' + storedData.vendorId + '/' + storedData.vendorDomain,
+					...ajaxSettings,
+					data: formData,
+					success: (res) => {
+						res = JSON.parse(res);
+						let productDetails = {};
+						diamondShapeField.text(formData.get('diamondShape'));
+						metalField.text(formData.get('metal'));
+						if (res?.mainProduct) {
+							const {
+								mainProduct
+							} = res;
+							styleNumberField.text(mainProduct.stylenumber);
+							skuNumberField.text(mainProduct.customerSKU);
+							diamondSpreadField.text(mainProduct.diamondspread);
+							diamondQualityField.text(mainProduct.diamondquality);
+							metalColorField.text(metalColorVal);
+							ringSizeField.text(mainProduct.size);
+							totalStoneCountField.text(mainProduct.noofstones);
+							totalCaratWeightField.text(`${mainProduct.caratwt} ct. (${parseFloat(eval(mainProduct.Perstonewtinfraction)).toFixed(2)} ct. each)`);
+							priceField.text(mainProduct.price);
+							deliveryField.text(mainProduct.LeadTime);
+							productDetails = {
+								id: mainProduct.id,
+								diamondShape: mainProduct.diamondshape,
+								diamondSpread: mainProduct.diamondspread,
+								styleNumber: mainProduct.stylenumber,
+								caratWeight: mainProduct.Perstonewtinfraction,
+								size: mainProduct.size,
+								metalColor: metalColorVal,
+								metal: mainProduct.metal,
+								unitCost: mainProduct.price
+							}
+							cartBtn.show();
+						} else {
+							styleNumberField.text('--');
+							skuNumberField.text('--');
+							diamondSpreadField.text('--');
+							diamondQualityField.text('--');
+							metalColorField.text('--');
+							ringSizeField.text('--');
+							totalStoneCountField.text('--');
+							totalCaratWeightField.text('--');
+							priceField.text('');
+							deliveryField.text('');
+							cartBtn.removeAttr('data-product-details');
+							cartBtn.hide();
+						}
+
+						if (res?.gallery && res.gallery.length > 0) {
+							let imagesHtml = '',
+								videoHtml = '',
+								firstImageSrc = '';
+							$("#itemVideo").html('');
+							res.gallery.map((media, index) => {
+								const mediaType = media.sourcetype.toLowerCase();
+								(index === 0) && (productDetails['img'] = media.image);
+								if (mediaType === 'image') {
+									if (index === 0) {
+										firstImageSrc = `${hostUrl}assets/demo/images/products/images/${media.image}`;
+									}
+
+									imagesHtml += `
+										<tr>
+											<td align="center">
+												<a href="${hostUrl}assets/demo/images/products/images/${media.image}" data-image_src="${hostUrl}assets/demo/images/products/images/${media.image}" onclick="showImages(event);" style="outline: none; display: inline-block;" class="MagicThumb-swap">
+													<img border="0" data-image_src="${hostUrl}assets/demo/images/products/images/${media.image}" src="${hostUrl}assets/demo/images/products/images/${media.image}" width="80">
+												</a>
+												<br>
+											</td>
+										</tr>
+									`;
+								} else if (mediaType === 'video') {
+									videoHtml = `
+										<tr>
+											<td align="center" style="border: 1px solid rgb(239, 239, 239); cursor: pointer;" onmouseover="this.style.cursor='pointer';" id="video-td" data-video="${hostUrl}assets/demo/images/products/videos/${media.image}" onclick="showVideo();">
+												<div style="position: relative">
+													<div style="position: absolute;z-index: 200;top: 20px;width: 100px;height: 100px;font-size: 28px;margin-left: -9px;">
+															<a href="javascript:void(0);" data-video="${hostUrl}assets/demo/images/products/videos/${media.image}">
+																<font color="black"><i class="fa fa-play-circle" aria-hidden="true"></i>
+																</font>
+															</a>
+															<font color="black"></font>
+														</div>
+														<font color="black">
+															<table border="0" cellspacing="0" cellpadding="0" align="left" style="border: 0px solid #DDD">
+																<tbody>
+																	<tr height="80">
+																		<td width="80" align="center" background="${hostUrl}assets/demo/images/FEEM10SIW-1.jpg" style="background-repeat: no-repeat; background-position: center center; background-size: contain">
+																			<font data-video="${hostUrl}assets/demo/images/products/videos/${media.image}" style="font-size: 18px">
+																			<a href="javascript:void(0);" class="header" data-video="${hostUrl}assets/demo/images/products/videos/${media.image}"><img border="0" src="${hostUrl}assets/demo/images/dot_clear.gif" width="80" height="80"></a>
+																			</font>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+														</font>
+													</div>
+													<font color="black"></font>
+											</td>
+										</tr>
+									`;
+								}
+							});
+							cartBtn.attr('data-product-details', JSON.stringify(productDetails));
+							$('.all-gallery-tabs').html(imagesHtml);
+							$("#itemImages").html(`
+								<a style="user-select: none; position: relative; display: inline-block; text-decoration: none; outline: 0px; width: 100%;" title=""><img id="zoomImage" border="0" style="opacity: 1; width: 100%"></a>
+							`);
+							if (videoHtml !== '') {
+								$('.all-gallery-tabs').append(videoHtml);
+								$("#itemVideo").html(`<video height="450" autoplay muted loop style="width: 100%">
+										<source src="" type="video/mp4" />
+										Your browser does not support the video tag.
+								</video>`);
+								showVideo();
+							} else {
+								handleShowImage(firstImageSrc);
+							}
+
+							if (imagesHtml === '' && videoHtml === '') {
+								$("#itemVideo").html('No Images Found!');
+							}
+						} else {
+							$('.all-gallery-tabs').html('');
+							$("#itemVideo").html('No Images Found!');
+							$("#itemImages").html('');
+							showVideo();
+						}
+						setTimeout(() => {
+							hideLoader();
+						}, 1200);
+						resolve(res);
+					}
+				});
+			});
+		}
+
+		$(document).ready(function () {
+			const googleTranslationGadget = $(".skiptranslate.goog-te-gadget").contents();
+			// const elementObj = {};
+			const allSelectionSiblings = googleTranslationGadget.filter((el) => {
+				if (el !== 0) return googleTranslationGadget[el];
+			});
+			allSelectionSiblings.remove();
+		});
+	</script>
+
+</body>
+
+</html>
